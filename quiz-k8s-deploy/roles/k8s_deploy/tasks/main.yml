@@ -1,0 +1,24 @@
+---
+- name: Create namespace
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template','namespace.yaml.j2') }}"
+
+- name: Apply K8s resources
+  kubernetes.core.k8s:
+    state: present
+    definition: |
+      {{ lookup('template','configmap.yaml.j2') }}
+      ---
+      {{ lookup('template','secret.yaml.j2') }}
+      ---
+      {{ lookup('template','deployment-backend.yaml.j2') }}
+      ---
+      {{ lookup('template','service-backend.yaml.j2') }}
+      ---
+      {{ lookup('template','deployment-frontend.yaml.j2') }}
+      ---
+      {{ lookup('template','service-frontend.yaml.j2') }}
+      {% if ingress.enabled %}---
+      {{ lookup('template','ingress.yaml.j2') }}
+      {% endif %}

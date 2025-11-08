@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: {{ cluster.namespace }}
+  labels:
+    app: quizbuilder
+    tier: frontend
+spec:
+  replicas: {{ replicas.frontend }}
+  selector:
+    matchLabels:
+      app: quizbuilder
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: quizbuilder
+        component: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: {{ images.frontend }}:{{ images.tag }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: PUBLIC_API_BASE_URL
+              value: "{{ env.frontend.PUBLIC_API_BASE_URL }}"

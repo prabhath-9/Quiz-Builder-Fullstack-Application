@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: {{ cluster.namespace }}
+  labels:
+    app: quizbuilder
+    tier: backend
+data:
+{% for k, v in env.backend.items() %}
+  {{ k }}: "{{ v }}"
+{% endfor %}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: {{ cluster.namespace }}
+  labels:
+    app: quizbuilder
+    tier: frontend
+data:
+{% for k, v in env.frontend.items() %}
+  {{ k }}: "{{ v }}"
+{% endfor %}

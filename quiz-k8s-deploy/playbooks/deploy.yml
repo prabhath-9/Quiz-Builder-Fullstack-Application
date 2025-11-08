@@ -1,0 +1,8 @@
+---
+- name: Deploy Quiz Builder on Kubernetes
+  hosts: localhost
+  gather_facts: false
+
+  roles:
+    - build_and_push
+    - k8s_deploy

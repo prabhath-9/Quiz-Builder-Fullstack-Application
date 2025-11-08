@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: {{ cluster.namespace }}
+  labels:
+    app: quizbuilder
+    tier: frontend
+spec:
+  selector:
+    app: quizbuilder
+    component: frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+  type: ClusterIP
